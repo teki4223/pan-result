@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="登録販売者試験 個別結果">
+  <meta property="og:description" content="専用リンクから個別結果を確認できます。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://teki4223.github.io/pan-result/r/2b56357043e576ec597e5e0a4a79c9114b5ff0f562a5f298.html">
+  <meta property="og:image" content="https://teki4223.github.io/pan-result/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>チョウケツゴウ｜個別回答</title>
+  <style>
+  :root {
+    color-scheme: light;
+    --ink: #1f2937;
+    --muted: #667085;
+    --line: #e4e7ec;
+    --paper: #ffffff;
+    --canvas: #f4f7fb;
+    --brand: #3559c7;
+    --brand-soft: #eef2ff;
+    --ok: #157347;
+    --ok-soft: #eaf7ef;
+    --bad: #b42318;
+    --bad-soft: #fff0ee;
+    --warn: #9a6700;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+    line-height: 1.75;
+  }
+  a { color: var(--brand); }
+  .page { width: min(1080px, calc(100% - 32px)); margin: 28px auto 56px; }
+  .hero {
+    overflow: hidden;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #273c8d, #436bd9 64%, #6f8bea);
+    color: #fff;
+    box-shadow: 0 16px 36px rgba(30, 58, 138, .18);
+  }
+  .hero-inner { padding: 34px 38px; }
+  .eyebrow { margin: 0 0 8px; font-size: .82rem; letter-spacing: .13em; font-weight: 700; opacity: .82; }
+  h1 { margin: 0; font-size: clamp(1.45rem, 3.5vw, 2.35rem); line-height: 1.35; }
+  .subtitle { margin: 10px 0 0; opacity: .88; }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .summary-card {
+    min-height: 108px;
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 16px;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(6px);
+  }
+  .summary-label { display: block; margin-bottom: 5px; font-size: .76rem; opacity: .76; }
+  .summary-value { display: block; font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+  .summary-value.score { font-size: 1.75rem; line-height: 1.2; }
+  .privacy {
+    margin: 18px 0 0;
+    padding: 12px 16px;
+    border-left: 4px solid #f4b740;
+    border-radius: 10px;
+    background: #fff8e7;
+    color: #694d00;
+    font-size: .9rem;
+  }
+  .toolbar {
+    position: sticky;
+    top: 8px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 22px 0 14px;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255,255,255,.95);
+    box-shadow: 0 8px 24px rgba(16,24,40,.06);
+  }
+  .toolbar-label { margin-right: auto; color: var(--muted); font-size: .88rem; }
+  button, .back-link {
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #fff;
+    color: #344054;
+    padding: 7px 13px;
+    font: inherit;
+    font-size: .86rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  button:hover, .back-link:hover { border-color: var(--brand); color: var(--brand); }
+  button.active { border-color: var(--brand); background: var(--brand); color: #fff; }
+  .questions { display: grid; gap: 14px; }
+  .question-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-left: 6px solid #98a2b3;
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 0 5px 16px rgba(16,24,40,.045);
+  }
+  .question-card.correct { border-left-color: var(--ok); }
+  .question-card.incorrect { border-left-color: var(--bad); }
+  .question-card[hidden] { display: none; }
+  .question-head {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    background: #fbfcfe;
+  }
+  .question-head h2 { flex: 1; margin: 0; font-size: 1.08rem; }
+  .badge { flex: 0 0 auto; padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+  .badge.correct { background: var(--ok-soft); color: var(--ok); }
+  .badge.incorrect { background: var(--bad-soft); color: var(--bad); }
+  .points { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+  .question-body { padding: 20px; }
+  .prompt { margin: 0 0 18px; color: #344054; }
+  .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .answer-box { padding: 13px 15px; border-radius: 12px; background: var(--brand-soft); }
+  .answer-box.correct-answer { background: var(--ok-soft); }
+  .answer-label { display: block; color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .04em; }
+  .answer-value { display: block; margin-top: 2px; font-size: 1.05rem; font-weight: 800; }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: #f8fafc; color: #475467; }
+  .feedback strong { color: #344054; }
+  footer { margin-top: 26px; color: var(--muted); font-size: .83rem; text-align: center; }
+  .index-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+  .person-card { display: block; padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 6px 20px rgba(16,24,40,.05); }
+  .person-card:hover { transform: translateY(-2px); border-color: #aebcf1; box-shadow: 0 10px 28px rgba(53,89,199,.12); }
+  .person-card h2 { margin: 0 0 4px; font-size: 1.18rem; }
+  .person-card p { margin: 3px 0; color: var(--muted); overflow-wrap: anywhere; }
+  .person-score { margin-top: 16px; font-size: 1.45rem; font-weight: 800; color: var(--brand); }
+  @media (max-width: 760px) {
+    .page { width: min(100% - 20px, 1080px); margin-top: 10px; }
+    .hero-inner { padding: 25px 20px; }
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+    .answer-grid, .index-grid { grid-template-columns: 1fr; }
+    .toolbar-label { width: 100%; }
+    .question-head { align-items: flex-start; flex-wrap: wrap; }
+  }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .page { width: 100%; margin: 0; }
+    .hero { color: #111827; background: #fff; box-shadow: none; border: 1px solid #cbd5e1; }
+    .summary-card { border-color: #cbd5e1; background: #fff; }
+    .privacy, .toolbar, footer { display: none !important; }
+    .question-card { break-inside: avoid; box-shadow: none; }
+    .questions { gap: 8px; }
+  }
+</style>
+</head>
+<body><main class="page">
+    <header class="hero"><div class="hero-inner">
+      <p class="eyebrow">GOOGLE FORM RESPONSE 01</p>
+      <h1>登録販売者試験 第3章 配合成分等 40問（2016～2025年度）</h1>
+      <p class="subtitle">個別回答レポート</p>
+      <div class="summary-grid">
+        <div class="summary-card"><span class="summary-label">氏名</span><span class="summary-value">チョウケツゴウ</span></div>
+        <div class="summary-card"><span class="summary-label">送信日時</span><span class="summary-value">2026/08/18 14:30</span></div>
+        <div class="summary-card"><span class="summary-label">得点</span><span class="summary-value score">28 / 40</span><span class="summary-label">70%</span></div>
+      </div>
+    </div></header>
+    <p class="privacy">このファイルには氏名・メールアドレスなどの個人情報が含まれます。共有・保管の際は取り扱いにご注意ください。</p>
+    <nav class="toolbar" aria-label="回答表示フィルター">
+      <span class="toolbar-label">全40問｜正解 28問｜不正解 12問</span>
+      <button type="button" class="active" data-filter="all">すべて</button>
+      <button type="button" data-filter="correct">正解のみ</button>
+      <button type="button" data-filter="incorrect">不正解のみ</button>
+    </nav>
+    <section class="questions" aria-label="設問別回答"><article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問1</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">かぜ薬に配合される成分に関する記述の正誤について、正しい組み合わせはどれか。<br><br>a 解熱鎮痛成分であるアセトアミノフェンは、主として中枢作用によって解熱・鎮痛をもたらすため、末梢における抗炎症作用は期待できない。<br>b 鎮咳成分であるコデインリン酸塩水和物は、依存性がある成分である。<br>c トラネキサム酸は、体内での起炎物質の産生を抑制することで鼻粘膜や喉の炎症の発生を抑え、腫れを和らげるが、凝固した血液を溶解されやすくする働きもある。<br>d グリチルリチン酸二カリウムの作用本体であるグリチルリチン酸は、化学構造がステロイド性抗炎症成分に類似していることから、抗炎症作用を示すと考えられている。<br><br>1 誤 正 正 誤<br>2 正 正 誤 正<br>3 正 誤 正 誤<br>4 誤 正 誤 正<br>5 正 誤 正 正<br><br>出典：2025年度 愛知県・静岡県（東海・北陸地区共通） 原問22</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">5</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">2</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（a・b・dが正、cが誤）。アセトアミノフェンは主に中枢で解熱・鎮痛し、末梢の抗炎症作用は期待できません。コデインリン酸塩水和物には依存性があります。トラネキサム酸は抗プラスミン作用により血液を溶けにくくするため、cは逆です。グリチルリチン酸はステロイド性抗炎症成分に似た構造を持ち、抗炎症作用を示します。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問2</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">解熱鎮痛薬に配合される成分に関する記述のうち、正しいものの組み合わせはどれか。<br><br>a イブプロフェンは、消化管に広範に炎症を生じる疾患である胃・十二指腸潰瘍、潰瘍性大腸炎又はクローン病の既往歴がある人では、それら疾患の再発を招くおそれがある 。<br>b イソプロピルアンチピリンは、解熱及び鎮痛の作用が比較的強く、抗炎症作用も強いため、他の解熱鎮痛成分と組み合わせて配合されることはない。<br>c アセトアミノフェンは、他の解熱鎮痛成分のような胃腸障害は少なく、空腹時に服用できる製品もあるが、食後の服用が推奨されている。<br>d アスピリン(アスピリンアルミニウムを含む。)が配合された一般用医薬品には内服薬のほか、専ら小児の解熱に用いる坐薬もある。<br><br>1(a、c) 2(b、c) 3(b、d) 4(a、d)<br><br>出典：2024年度 愛知県・静岡県（東海・北陸地区共通） 原問24</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">1</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は1（a・c）。イブプロフェンは消化管粘膜の防御機能を低下させ、潰瘍性疾患などの再発を招くおそれがあります。アセトアミノフェンは比較的胃腸障害が少ないものの、食後服用が推奨されます。イソプロピルアンチピリンは他の解熱鎮痛成分と組み合わせて用いられることがあり、アスピリンは小児用坐薬として用いません。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問3</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、あるかぜ薬に含まれている成分の一覧である。<br>2カプセル中<br>イブプロフェン 200 mg<br>d-クロルフェニラミンマレイン酸塩 1.75 mg<br>ヨウ化イソプロパミド 2.5 mg<br>デキストロメトルファン臭化水素酸塩水和物 24 mg<br>dl-メチルエフェドリン塩酸塩 30 mg<br>無水カフェイン 37.5 mg<br>このかぜ薬に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a イブプロフェンは、消化管粘膜の防御機能を低下させるため、胃・十二指腸潰瘍、潰瘍性大腸炎又はクローン病の既往歴がある人では再発を招くおそれがある。<br>b ヨウ化イソプロパミドは、抗コリン作用によって鼻汁分泌やくしゃみを抑えることを目的として配合されている。<br>c デキストロメトルファン臭化水素酸塩水和物は、延髄の咳嗽中枢に作用して、咳を抑えることを目的として配合されている。<br><br>1 正 正 正<br>2 誤 正 誤<br>3 正 誤 誤<br>4 誤 正 正<br>5 正 誤 正<br><br>出典：2022年度 栃木県（関東・甲信越地区共通） 原問62</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">1</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は1（a・b・cすべて正）。イブプロフェンは消化管障害に注意が必要です。ヨウ化イソプロパミドは抗コリン作用で鼻汁・くしゃみを抑え、デキストロメトルファンは延髄の咳嗽中枢に作用する非麻薬性の鎮咳成分です。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問4</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、あるかぜ薬に含まれている成分の一覧である。<br>6錠中<br>イブプロフェン 450 mg<br>プソイドエフェドリン塩酸塩 135 mg<br>L-カルボシステイン 750 mg<br>d-クロルフェニラミンマレイン酸塩 3.5 mg<br>ジヒドロコデインリン酸塩 24 mg<br>無水カフェイン 75 mg<br>このかぜ薬に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a プソイドエフェドリン塩酸塩は、アドレナリン作動成分である。<br>b L-カルボシステインは、去痰成分である。<br>c ジヒドロコデインリン酸塩は、気管支拡張成分である。<br><br>1 正 正 誤<br>2 正 誤 正<br>3 誤 正 正<br>4 誤 誤 誤<br><br>出典：2019年度 栃木県（関東・甲信越地区共通） 原問62</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">1</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は1（a・bが正、cが誤）。プソイドエフェドリンはアドレナリン作動成分、L-カルボシステインは去痰成分です。ジヒドロコデインリン酸塩は咳嗽中枢を抑える鎮咳成分であり、気管支拡張成分ではありません。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問5</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">めまい(眩暈)及び鎮暈薬(乗物酔い防止薬)に含まれている成分に関する次の記述のうち、正しいものの組合せはどれか。<br><br>a ジフェニドール塩酸塩は、胃粘膜への麻酔作用によって嘔吐刺激を和らげ、乗物酔いに伴う吐きけを抑える作用を示す。<br>b 吐きけの防止に働くことを期待して、ピリドキシン塩酸塩が補助的に配合されている場合がある。<br>c 乗物酔いに伴う一時的な症状としてでなく、日常においてめまいが度々生じる場合には、基本的に医療機関を受診するなどの対応が必要である。<br>d アミノ安息香酸エチルは、内耳にある前庭と脳を結ぶ神経(前庭神経)の調節作用のほか、内耳への血流を改善する作用を示す。<br><br>1(a、b) 2(a、d) 3(b、c) 4(c、d)<br><br>出典：2020年度 栃木県（関東・甲信越地区共通） 原問67</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">3</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は3（b・c）。ピリドキシン塩酸塩は吐きけ防止を補助します。日常的にめまいを繰り返す場合は医療機関への受診が必要です。ジフェニドールは前庭神経の調節や内耳血流改善に働き、胃粘膜の局所麻酔成分ではありません。アミノ安息香酸エチルは胃粘膜への局所麻酔作用で吐きけを抑えます。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問6</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">鎮暈薬及びその配合成分に関する記述のうち、正しいものの組み合わせはどれか。<br><br>a ジフェニドール塩酸塩は、内耳にある前庭と脳を結ぶ神経(前庭神経)の調節作用のほか、内耳への血流を改善する作用を示す。<br>b 脳への抑制作用により、平衡感覚の混乱によるめまいを軽減させることを目的として、ジプロフィリンなどのキサンチン系と呼ばれる成分が配合されている場合がある。<br>c 乗物酔いの発現には不安や緊張などの心理的な要因による影響も大きく、それらを和らげることを目的として、ブロムワレリル尿素(ブロモバレリル尿素)が配合されている場合がある。<br>d スコポラミン臭化水素酸塩は、乗物酔い防止に古くから用いられている抗ヒスタミン成分である。<br><br>1(a、b) 2(a、c) 3(b、d) 4(c、d)<br><br>出典：2017年度 愛知県・静岡県（東海・北陸地区共通） 原問25</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（a・c）。ジフェニドールは前庭神経の調節と内耳血流改善に働きます。ブロムワレリル尿素は不安・緊張を和らげる目的で配合されます。ジプロフィリンなどのキサンチン系成分は中枢神経を抑制する成分ではなく、スコポラミン臭化水素酸塩は抗ヒスタミン成分ではなく抗コリン成分です。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問7</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">カフェインに関する次の記述のうち、誤っているものはどれか。<br><br>1 脳に軽い興奮状態を引き起こし、一時的に眠気や倦怠感を抑える効果がある。<br>2 作用は弱いながら、反復摂取により依存を形成する。<br>3 腎臓におけるナトリウムイオン(同時に水分)の再吸収促進作用があり、尿量の減少をもたらす。<br>4 胃液分泌亢進作用があり、その結果、副作用として胃腸障害(食欲不振、悪心・嘔吐)が現れることがある。<br><br>出典：2017年度 栃木県（関東・甲信越地区共通） 原問66</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">3</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は3。カフェインは腎臓でナトリウムイオンと水分の再吸収を抑え、尿量を増やす利尿作用があります。「再吸収を促進して尿量を減らす」は逆です。中枢興奮作用、反復摂取による依存、胃液分泌亢進による胃腸障害は正しい説明です。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問8</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">眠気防止薬に関する記述のうち、正しいものの組み合わせはどれか。<br><br>a カフェインは、脳に軽い興奮状態を引き起こし、一時的に眠気や倦怠感(だるさ)を抑える効果がある。<br>b 成長期の小児の発育には睡眠が重要であることから、小児用の眠気防止薬はない。<br>c カフェインには、胃液分泌を抑制する作用がある。<br>d 眠気防止薬におけるカフェインの1回摂取量は、カフェインとして500mg、1日摂取量は1,200mgが上限とされている。<br><br>1(a、b) 2(b、c) 3(c、d) 4(a、d)<br><br>出典：2016年度 愛知県・静岡県（東海・北陸地区共通） 原問24</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">4</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">1</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は1（a・b）。カフェインは一時的な眠気・倦怠感を抑えます。小児用の眠気防止薬はありません。一方、カフェインは胃液分泌を促進します。また、眠気防止薬の上限は通常1回200mg、1日500mgであり、500mg・1,200mgではありません。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問9</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">1~5で示される鎮咳去痰薬の配合成分のうち、痰の中の粘性タンパク質を溶解・低分子化して粘性を減少させることを主な作用とする成分はどれか。<br><br>1 メチルエフェドリン塩酸塩<br>2 グリチルリチン酸二カリウム<br>3 ジヒドロコデインリン酸塩<br>4 エチルシステイン塩酸塩<br>5 クロルフェニラミンマレイン酸塩<br><br>出典：2020年度 愛知県・静岡県（東海・北陸地区共通） 原問28</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">4</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は4。エチルシステイン塩酸塩は、痰の粘性タンパク質を溶解・低分子化して粘りを減らす去痰成分です。メチルエフェドリンは気管支拡張、グリチルリチン酸は抗炎症、ジヒドロコデインは鎮咳、クロルフェニラミンは抗ヒスタミン作用を目的とします。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問10</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">口腔咽喉薬及びうがい薬(含嗽薬)の配合成分に関する記述の正誤について、正しい組み合わせはどれか。<br><br>a 日本薬局方収載の複方ヨード・グリセリンは、グリセリンにヨウ化カリウム、ヨウ素、ハッカ水、液状フェノール等を加えたもので、喉の患部に塗布して声がれ、喉の腫れ等の症状を鎮めることを目的として用いられる。<br>b セチルピリジニウム塩化物は、炎症を生じた粘膜組織の修復を促す作用を期待して配合されている場合がある。<br>c クロルフェニラミンマレイン酸塩は、咽頭の粘膜に付着したアレルゲンによる喉の不快感等の症状を鎮めることを目的として配合されている場合があるが、咽頭における局所的な作用を目的としているため、内服薬と同様な副作用が現れることはない。<br>d ヨウ素は、レモン汁やお茶などに含まれるビタミンC等の成分と反応すると脱色を生じて殺菌作用が失われるため、ヨウ素系殺菌消毒成分が配合された含嗽薬では、そうした食品を摂取した直後の使用や混合は避けることが望ましい。<br><br>1 正 正 誤 誤<br>2 誤 正 正 誤<br>3 誤 誤 正 正<br>4 誤 誤 誤 正<br>5 正 誤 誤 誤<br><br>出典：2023年度 愛知県・静岡県（東海・北陸地区共通） 原問30</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">4</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は4（a・b・cが誤、dが正）。複方ヨード・グリセリンは患部の殺菌消毒を目的とします。セチルピリジニウム塩化物も殺菌消毒成分で、組織修復成分ではありません。クロルフェニラミンは局所用でも全身性の副作用が現れる可能性があります。ヨウ素はビタミンCなどで還元されると殺菌力が失われるため、飲食直後の使用や混合を避けます。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問11</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次のうち、胃腸鎮痛鎮痙薬に配合される抗コリン成分として、正しい組合せはどれか。<br><br>a メチルベナクチジウム臭化物<br>b ジサイクロミン塩酸塩<br>c パパベリン塩酸塩<br>d アミノ安息香酸エチル<br><br>1(a、b) 2(a、c) 3(b、d) 4(c、d)<br><br>出典：2022年度 栃木県（関東・甲信越地区共通） 原問87</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">1</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は1（a・b）。メチルベナクチジウム臭化物とジサイクロミン塩酸塩は、アセチルコリンの作用を妨げて消化管の過度な運動や痙攣を鎮める抗コリン成分です。パパベリン塩酸塩は平滑筋へ直接作用し、アミノ安息香酸エチルは局所麻酔成分です。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問12</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">浣腸薬に関する記述のうち、正しいものの組み合わせはどれか。<br><br>a 浣腸薬は、繰り返し使用しても直腸の感受性の低下(いわゆる慣れ)が生じないため効果が弱くなることはない。<br>b 便秘については、便秘になりやすい食生活等の生活習慣の改善が図られることが重要であり、浣腸薬の使用は一時的なものにとどめるべきである。<br>c グリセリンが配合された浣腸薬では、排便時に血圧低下を生じて、立ちくらみの症状が現れるとの報告があり、そうした症状は体力の衰えている高齢者や心臓に基礎疾患がある人で特に現れやすい。<br>d 坐剤を挿入した後は、すぐに排便を試みる必要がある。<br><br>1(a、c) 2(b、c) 3(b、d) 4(a、d)<br><br>出典：2020年度 愛知県・静岡県（東海・北陸地区共通） 原問37</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（b・c）。浣腸薬は連用すると直腸の感受性が低下して効きにくくなるため、一時的な使用にとどめます。グリセリン浣腸では排便時の血圧低下や立ちくらみに注意します。坐剤は挿入後すぐに排便せず、便意が強まるまで待つ必要があります。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問13</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">浣腸薬及びその配合成分に関する記述のうち、誤っているものはどれか。<br><br>1 浣腸薬は、便秘の場合に排便を促すことを目的として、直腸内に適用される医薬品であり、剤形には、注入剤(肛門から薬液を注入するもの)のほか、坐剤となっているものもある。<br>2 注入する薬液は人肌程度に温めておくと、不快感を生じることが少ない。<br>3 浸透圧の差によって腸管壁から水分を取り込んで直腸粘膜を刺激し、排便を促す効果を期待して、ビサコジルが用いられる。<br>4 肛門や直腸の粘膜に損傷があり出血しているときに、グリセリンが配合された浣腸薬が使用されると、グリセリンが傷口から血管内に入って、赤血球の破壊(溶血)を引き起こすおそれがある。<br><br>出典：2018年度 愛知県・静岡県（東海・北陸地区共通） 原問34</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">3</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は3。浸透圧差で腸管から水分を取り込み、直腸粘膜を刺激するのはグリセリンです。ビサコジルは大腸の刺激性瀉下成分で、腸の運動を促します。注入液を人肌程度に温めること、出血時のグリセリン浣腸で溶血のおそれがあることは正しい説明です。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問14</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">胃腸鎮痛鎮痙薬に含まれている成分に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a ブチルスコポラミン臭化物等の抗コリン成分を含む医薬品は、口渇、便秘、排尿困難等の副作用が現れることがある。<br>b パパベリン塩酸塩は、中枢神経に働いて、主に胃液分泌を抑える。<br>c アミノ安息香酸エチルは、メトヘモグロビン血症を起こすおそれがあるため、6歳未満の小児への使用は避ける必要がある。<br>d オキセサゼインは、局所麻酔作用のほか、胃液分泌を抑える作用もあるとされ、胃腸鎮痛鎮痙薬と制酸薬の両方の目的で使用される。<br><br>1 誤 正 正 正<br>2 正 誤 正 正<br>3 正 誤 誤 正<br>4 正 正 誤 誤<br>5 誤 正 正 誤<br><br>出典：2018年度 栃木県（関東・甲信越地区共通） 原問84</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（a・c・dが正、bが誤）。抗コリン成分では口渇、便秘、排尿困難が起こり得ます。パパベリン塩酸塩は消化管平滑筋へ直接作用し、中枢神経で胃液分泌を抑える成分ではありません。アミノ安息香酸エチルは6歳未満を避け、オキセサゼインは局所麻酔作用と胃液分泌抑制作用を示します。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問15</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">止瀉薬及びその配合成分に関する記述の正誤について、正しい組み合わせはどれか。<br><br>a 収斂成分を主体とする止瀉薬は、細菌性の下痢や食中毒のときに使用して腸の運動を鎮めると、かえって状態を悪化させるおそれがある。<br>b ロペラミド塩酸塩が配合された止瀉薬は、食あたりや水あたりによる下痢の症状に用いられることを目的としており、食べすぎ・飲みすぎによる下痢、寝冷えによる下痢については適用対象でない。<br>c ロペラミド塩酸塩は中枢神経系を抑制する作用もあり、副作用としてめまいや眠気が現れることがあるため、乗物又は機械類の運転操作を避ける必要がある。<br>d タンニン酸アルブミンに含まれるアルブミンは、牛乳に含まれるタンパク質(カゼイン)から精製された成分であるが、タンニン酸と化合しているので牛乳にアレルギーがある人でも使用することができる。<br><br>1 誤 正 正 誤<br>2 正 誤 正 正<br>3 誤 正 誤 正<br>4 正 誤 正 誤<br>5 正 正 誤 正<br><br>出典：2017年度 愛知県・静岡県（東海・北陸地区共通） 原問34</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">4</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は4（a・cが正、b・dが誤）。感染性下痢で腸運動を抑えると病原体や毒素の排出を妨げるおそれがあります。ロペラミドは食べすぎ・飲みすぎ・寝冷えなどの下痢に用い、食あたり・水あたりには適しません。眠気等があるため運転を避け、牛乳アレルギーの人はタンニン酸アルブミンを使用できません。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問16</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、ある胃腸鎮痛鎮痙薬に含まれている成分の一覧である。<br>1包(1 g)中<br>ジサイクロミン塩酸塩 5 mg<br>乾燥水酸化アルミニウムゲル 400 mg<br>酸化マグネシウム 200 mg<br>この胃腸鎮痛鎮痙薬に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a ジサイクロミン塩酸塩は、副交感神経の伝達物質であるアセチルコリンと受容体の反応を妨げることで、胃痛、腹痛を鎮める。<br>b 乾燥水酸化アルミニウムゲルは、消化管内容物中に発生した気泡の分離を促すことを目的として配合されている。<br>c 酸化マグネシウムは中和反応によって胃酸の働きを弱めることを目的として配合されている。<br><br>1 正 正 正<br>2 正 誤 正<br>3 誤 正 正<br>4 誤 正 誤<br><br>出典：2017年度 栃木県（関東・甲信越地区共通） 原問81</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">3</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">2</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（a・cが正、bが誤）。ジサイクロミンは抗コリン作用で胃腸の痙攣を鎮めます。乾燥水酸化アルミニウムゲルと酸化マグネシウムはいずれも胃酸を中和する制酸成分です。気泡を分離して膨満感を改善する成分はジメチルポリシロキサンなどです。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問17</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">コレステロール及び高コレステロール改善薬の成分に関する次の記述のうち、正しいものの組合せはどれか。<br><br>a コレステロールは水に溶けにくい物質であるため、血液中では血 漿 タンパク質と結合したリポタンパク質となって存在する。<br>b 大豆油不けん化物(ソイステロール)は、悪心(吐きけ)、胃部不快感、胸やけ、下痢等の消化器系の副作用が現れることがある。<br>c 血液中の高密度リポタンパク質(HDL)が多く、低密度リポタンパク質(LDL)が少ないと、心臓病、肥満や動脈硬化症等の生活習慣病につながる危険性が高くなる。<br>d ビタミンE(トコフェロール酢酸エステル)は、コレステロールの生合成抑制と排泄・異化促進作用、中性脂肪抑制作用、過酸化脂質分解作用を有すると言われている。<br><br>1(a、b) 2(a、c) 3(b、c) 4(b、d) 5(c、d)<br><br>出典：2025年度 栃木県（関東・甲信越地区共通） 原問72</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">1</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は1（a・b）。コレステロールは血中でリポタンパク質として運ばれます。ソイステロールでは悪心、胃部不快感、下痢などが起こり得ます。高HDL・低LDLはむしろ動脈硬化リスクを下げます。コレステロールの生合成抑制・排泄促進等の説明はビタミンB2の働きで、ビタミンEは主に抗酸化・末梢血行改善に関与します。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問18</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">第1欄の記述は、循環器用薬に含まれる成分に関するものである。該当する成分は第2欄のどれか。第1欄肝臓や心臓などの臓器に多く存在し、エネルギー代謝に関与する酵素の働きを助ける成分で、摂取された栄養素からエネルギーが産生される際にビタミンB群とともに働く。別名コエンザイムQ10とも呼ばれる。第2欄<br><br>1 ヘプロニカート<br>2 イノシトールヘキサニコチネート<br>3 ニコチン酸<br>4 ユビデカレノン<br>5 ルチン<br><br>出典：2022年度 愛知県・静岡県（東海・北陸地区共通） 原問38</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">4</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は4。ユビデカレノンはコエンザイムQ10とも呼ばれ、心筋などでエネルギー代謝に関与する酵素の働きを助けます。ヘプロニカート、イノシトールヘキサニコチネート、ニコチン酸は末梢血行改善、ルチンは毛細血管強化を目的とする成分です。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問19</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">血中コレステロール及び高コレステロール改善薬の配合成分に関する記述のうち、正しいものの組み合わせはどれか。<br><br>a リポタンパク質は比重によっていくつかの種類に分類されるが、そのうち低密度リポタンパク質(LDL)は、末梢組織のコレステロールを取り込んで肝臓へと運ぶリポタンパク質である。<br>b ポリエンホスファチジルコリンは、コレステロールと結合して、代謝されやすいコレステロールエステルを形成するとされ、肝臓におけるコレステロールの代謝を促す効果を期待して用いられる。<br>c ビタミンB2(リボフラビン酪酸エステル等)は、コレステロールの生合成抑制と排泄・異化促進作用、中性脂肪抑制作用、過酸化脂質分解作用を有すると言われている。<br>d ビタミンE(トコフェロール酢酸エステル)は、LDL等の異化排泄を促進し、リポタンパクリパーゼ活性を高めて、高密度リポタンパク質(HDL)産生を高める作用があるとされる。<br><br>1(a、b) 2(b、c) 3(c、d) 4(a、d)<br><br>出典：2019年度 愛知県・静岡県（東海・北陸地区共通） 原問38</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（b・c）。ポリエンホスファチジルコリンはコレステロールの代謝を促し、ビタミンB2は脂質代謝に関与します。末梢から肝臓へコレステロールを運ぶのはHDLで、LDLは肝臓から末梢へ運びます。LDLの異化排泄やHDL産生を促す説明はパンテチンであり、ビタミンEではありません。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問20</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">高コレステロール改善薬に含まれている成分に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a リボフラビンの摂取によって尿が黄色くなった場合、使用を中止する必要がある。<br>b パンテチンは、低密度リポタンパク質(LDL)等の異化排泄を促進し、リポタンパクリパーゼ活性を高めて、高密度リポタンパク質(HDL)産生を高める作用があるとされる。<br>c 大豆油不鹸化物(ソイステロール)には、腸管におけるコレステロールの吸収を抑える働きがあるとされる。<br>d リノール酸は、コレステロールと結合して、代謝されやすいコレステロールエステルを形成するとされ、肝臓におけるコレステロールの代謝を促す効果を期待して用いられる。<br><br>1 正 正 誤 正<br>2 正 正 誤 誤<br>3 誤 正 正 正<br>4 誤 誤 誤 正<br>5 正 誤 正 誤<br><br>出典：2019年度 栃木県（関東・甲信越地区共通） 原問73</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">3</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は3（aが誤、b・c・dが正）。リボフラビン摂取による尿の黄変は成分由来で、通常は使用中止の理由になりません。パンテチンはLDLの異化排泄やHDL産生を促し、ソイステロールは腸管でのコレステロール吸収を抑え、リノール酸は代謝されやすいコレステロールエステルの形成を助けます。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問21</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">婦人薬とその成分に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a エチニルエストラジオールは、長期連用することにより、血栓症を生じるおそれがある。<br>b エチニルエストラジオールを含有する婦人薬において、外用薬は製造販売されていない。<br>c モクツウは、滋養強壮作用を目的として配合されている場合がある。<br><br>1 正 正 正<br>2 正 誤 誤<br>3 誤 誤 正<br>4 誤 正 誤<br>5 誤 誤 誤<br><br>出典：2023年度 栃木県（関東・甲信越地区共通） 原問76</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">1</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">2</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（aが正、b・cが誤）。エチニルエストラジオールは長期連用で血栓症のおそれがあります。外用の製品もあるため「外用薬はない」は誤りです。モクツウは主に利尿作用を目的とする生薬で、滋養強壮作用を目的とするものではありません。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問22</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">鼻炎用点鼻薬及びその配合成分に関する記述の正誤について、正しい組み合わせはどれか。<br><br>a フェニレフリン塩酸塩が配合された点鼻薬は、過度に使用されると鼻粘膜の血管が反応しなくなり、血管が拡張して二次充血を招き、鼻づまり(鼻閉)がひどくなりやすい。<br>b セチルピリジニウム塩化物は、ヒスタミンの働きを抑える作用を期待して用いられる。<br>c クロモグリク酸ナトリウムは、アレルギー性ではない鼻炎や副鼻腔炎に対して有効である。<br>d くしゃみや鼻汁等の症状を緩和することを目的として、クロルフェニラミンマレイン酸塩等の抗ヒスタミン成分が配合されている場合がある。<br><br>1 正 誤 誤 正<br>2 誤 正 誤 誤<br>3 正 誤 正 誤<br>4 誤 正 誤 正<br>5 誤 誤 正 誤<br><br>出典：2022年度 愛知県・静岡県（東海・北陸地区共通） 原問45</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">1</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は1（a・dが正、b・cが誤）。フェニレフリンなど血管収縮成分の過度な使用は反応低下と二次充血を招きます。セチルピリジニウム塩化物は殺菌消毒成分です。クロモグリク酸ナトリウムはアレルギー性鼻炎に用い、非アレルギー性鼻炎や副鼻腔炎には有効ではありません。クロルフェニラミンは抗ヒスタミン成分です。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問23</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">鼻炎用点鼻薬の配合成分とその配合目的との関係のうち、正しいものの組み合わせはどれか。(配合成分) (配合目的)<br><br>a クロモグリク酸ナトリウム - 鼻粘膜を清潔に保ち、細菌による二次感染を防止する。<br>b ナファゾリン塩酸塩 - 鼻粘膜の充血や腫れを和らげる。<br>c リドカイン塩酸塩 - 鼻粘膜の過敏性や痛みや痒みを抑える。<br>d ベンゼトニウム塩化物 - 結核菌やウイルスを殺菌・不活化する。<br><br>1(a、b) 2(b、c) 3(c、d) 4(a、d)<br><br>出典：2021年度 愛知県・静岡県（東海・北陸地区共通） 原問45</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">3</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">2</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（b・c）。ナファゾリンは鼻粘膜血管を収縮させ、充血・腫れを軽減します。リドカインは局所麻酔作用で痛みや痒みを抑えます。クロモグリク酸はヒスタミン遊離を抑える抗アレルギー成分で、ベンゼトニウム塩化物は一般細菌への殺菌消毒を目的としますが、結核菌やウイルスには十分な効果を期待できません。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問24</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、ある鼻炎用点鼻薬に含まれている成分の一覧である。<br>1mL 中<br>ナファゾリン塩酸塩 0.5 mg<br>クロルフェニラミンマレイン酸塩 5.0 mg<br>ベンザルコニウム塩化物 0.2 mg<br>リドカイン 3.0 mg<br>この鼻炎用点鼻薬に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a ナファゾリン塩酸塩は、過度に使用すると鼻粘膜の血管が反応しなくなり、逆に血管が収縮して二次充血を招き、鼻づまり(鼻閉)がひどくなりやすい。<br>b クロルフェニラミンマレイン酸塩は、肥満細胞からヒスタミンの遊離を抑える作用を示す。<br>c ベンザルコニウム塩化物は、鼻粘膜の過敏性や痛みや痒みを抑えることを目的として、配合されている。<br>d リドカインは、鼻粘膜を清潔に保ち、細菌による二次感染を防止することを目的として、配合されている。<br><br>1 正 正 正 誤<br>2 誤 誤 誤 誤<br>3 誤 誤 正 正<br>4 誤 正 誤 誤<br><br>出典：2021年度 栃木県（関東・甲信越地区共通） 原問79</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">4</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">2</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（a〜dすべて誤）。ナファゾリンの過度な使用では血管が拡張して二次充血が起こります。クロルフェニラミンはヒスタミン受容体を遮断し、遊離そのものを抑える成分ではありません。ベンザルコニウム塩化物は殺菌消毒成分、リドカインは局所麻酔成分で、記述の目的が入れ替わっています。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問25</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、ある点鼻薬に含まれている成分の一覧である。<br>100mL 中<br>クロモグリク酸ナトリウム 1,000 mg<br>クロルフェニラミンマレイン酸塩 250 mg<br>ナファゾリン塩酸塩 25 mg<br>この点鼻薬に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a クロモグリク酸ナトリウムは、交感神経系を刺激して鼻粘膜を通っている血管を収縮させることにより、鼻粘膜の充血や腫れを和らげることを目的として配合されている。<br>b クロルフェニラミンマレイン酸塩は、肥満細胞から遊離したヒスタミンが受容体と反応するのを妨げることにより、ヒスタミンの働きを抑える作用を示す。<br>c ナファゾリン塩酸塩は、肥満細胞からヒスタミンの遊離を抑える作用を示し、花粉、ハウスダスト(室内塵)等による鼻アレルギー症状の緩和を目的として配合されている。<br>d この点鼻薬を過度に使用すると、鼻づまり(鼻閉)がひどくなりやすい。<br><br>1 正 誤 正 誤<br>2 正 正 誤 正<br>3 誤 誤 正 正<br>4 誤 正 誤 正<br>5 誤 正 正 誤<br><br>出典：2020年度 栃木県（関東・甲信越地区共通） 原問79</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">4</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は4（b・dが正、a・cが誤）。クロモグリク酸は肥満細胞からのヒスタミン遊離を抑え、クロルフェニラミンは遊離したヒスタミンの受容体反応を妨げます。ナファゾリンは血管収縮成分です。血管収縮成分を含む点鼻薬の過度な使用では二次充血により鼻閉が悪化します。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問26</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、ある眼科用薬に含まれている成分の一覧である。<br>15 ml 中<br>アズレンスルホン酸ナトリウム(水溶性アズレン) 3 mg<br>テトラヒドロゾリン塩酸塩 3 mg<br>グリチルリチン酸二カリウム 18 mg<br>クロルフェニラミンマレイン酸塩 4.5 mg<br>コンドロイチン硫酸ナトリウム 15 mg<br>この眼科用薬に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a アズレンスルホン酸ナトリウムは、炎症を生じた眼粘膜の組織修復を促す作用を期待して配合されている。<br>b テトラヒドロゾリン塩酸塩は、肥満細胞からのヒスタミン遊離を抑える作用を示す。<br>c コンドロイチン硫酸ナトリウムは、抗菌作用を目的に配合されている。<br>d この眼科用薬を連用又は頻回に使用すると、異常なまぶしさを感じたり、かえって充血を招くことがある。<br><br>1 正 正 正 誤<br>2 誤 正 誤 誤<br>3 誤 誤 正 正<br>4 正 正 誤 正<br>5 正 誤 誤 正<br><br>出典：2021年度 栃木県（関東・甲信越地区共通） 原問91</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">5</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は5（a・dが正、b・cが誤）。アズレンスルホン酸ナトリウムは炎症を抑え、組織修復を助けます。テトラヒドロゾリンは血管収縮成分で、ヒスタミン遊離抑制成分ではありません。コンドロイチン硫酸ナトリウムは角膜保護や乾燥防止等を目的とし、抗菌成分ではありません。血管収縮成分の連用・頻回使用は充血悪化等を招くことがあります。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問27</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">眼科用薬の配合成分とその配合目的との関係の正誤について、正しい組み合わせはどれか。(配合成分) (配合目的)<br><br>a ナファゾリン塩酸塩 - 目の充血を除去する<br>b イプシロン-アミノカプロン酸 - 目の炎症を改善する<br>c クロモグリク酸ナトリウム - 目の調節機能を改善する<br>d ネオスチグミンメチル硫酸塩 - 結膜や角膜の乾燥を防ぐ<br><br>1 正 正 誤 誤<br>2 誤 正 正 誤<br>3 誤 誤 正 正<br>4 誤 誤 誤 正<br>5 正 誤 誤 誤<br><br>出典：2019年度 愛知県・静岡県（東海・北陸地区共通） 原問47</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">5</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">1</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は1（a・bが正、c・dが誤）。ナファゾリンは血管収縮により充血を除き、イプシロン-アミノカプロン酸は抗炎症成分です。クロモグリク酸ナトリウムは抗アレルギー成分で、調節機能改善成分ではありません。ネオスチグミンメチル硫酸塩は毛様体筋に働き目の調節機能を改善します。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問28</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、ある眼科用薬に含まれている成分の一覧である。<br>ビタミンB 0.1 %<br>アラントイン 0.06 %<br>L-アスパラギン酸カリウム 1 %<br>クロルフェニラミンマレイン酸塩 0.01 %<br>ネオスチグミンメチル硫酸塩 0.003 %<br>ナファゾリン塩酸塩 0.003 %<br>この眼科用薬に関する次の記述の正誤について、正しい組み合わせはどれか。<br><br>a ビタミンB は、アミノ酸の代謝や神経伝達物質の合成に関与していることから、目の疲れ等の症状を改善する効果を期待して配合されている。<br>b L-アスパラギン酸カリウムは、結膜を通っている血管を収縮させて目の充血を除去することを目的として配合されている。<br>c ネオスチグミンメチル硫酸塩は、目の調節機能を改善する効果を目的として配合されている。<br>d ナファゾリン塩酸塩は、新陳代謝を促し、目の疲れを改善する効果を期待して、配合されている。<br><br>1 正 正 正 正<br>2 誤 正 誤 誤<br>3 誤 誤 正 正<br>4 正 正 誤 正<br>5 正 誤 正 誤<br><br>出典：2016年度 栃木県（関東・甲信越地区共通） 原問90</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">5</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は5（a・cが正、b・dが誤）。ビタミンB群は目の疲れの改善を補助し、ネオスチグミンは目の調節機能を改善します。L-アスパラギン酸カリウムは目の組織の新陳代謝を促す成分です。ナファゾリンは血管収縮成分で、両者の配合目的が入れ替わっています。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問29</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、ある一般用医薬品の外用痔疾用薬の注入軟膏に含まれている成分の一覧である。<br>この医薬品に関する記述の正誤について、正しい組み合わせはどれか。<br>1個(2g)中<br>リドカイン 60mg<br>プレドニゾロン酢酸エステル 1mg<br>トコフェロール酢酸エステル 50mg<br>アラントイン 20mg<br><br>a 局所の感染を防止することを目的として、殺菌消毒成分が配合されている。<br>b 配合されているステロイド性抗炎症成分は、その含有量によらず長期連用を避ける必要がある。<br>c 局所への穏やかな刺激によって痒みを抑える効果を期待して、熱感刺激を生じさせる成分が配合されている。<br>d 肛門部の創傷の治癒を促す効果を期待して、組織修復成分が配合されている 。<br><br>1 正 誤 誤 正<br>2 誤 誤 正 誤<br>3 誤 正 誤 正<br>4 正 誤 正 誤<br>5 誤 正 誤 誤<br><br>出典：2024年度 愛知県・静岡県（東海・北陸地区共通） 原問43</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">3</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は3（b・dが正、a・cが誤）。一覧に殺菌消毒成分や熱感刺激成分はありません。プレドニゾロン酢酸エステルはステロイド性抗炎症成分で、含量にかかわらず長期連用を避けます。アラントインは創傷の治癒を促す組織修復成分です。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問30</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、ある外用痔疾用薬に含まれている成分の一覧である。<br>1g 中<br>プレドニゾロン酢酸エステル 1 mg<br>リドカイン 30 mg<br>クロルフェニラミンマレイン酸塩 2 mg<br>アラントイン 10 mg<br>トコフェロール酢酸エステル 30 mg<br>セチルピリジニウム塩化物水和物 2 mg<br>ナファゾリン塩酸塩 0.3 mg<br>この外用痔疾用薬に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a 痔による肛門部の炎症や痒みを和らげる成分として、プレドニゾロン酢酸エステルが配合されている。<br>b この医薬品に配合されているリドカインは、まれに重篤な副作用としてショック(アナフィラキシー)を生じることがある。<br>c 血管収縮作用による止血効果を期待して、クロルフェニラミンマレイン酸塩が配合されている。<br>d 痔による肛門部の創傷の治癒を促す効果を期待して、アラントインが配合されている。<br><br>1 正 正 正 誤<br>2 正 正 誤 正<br>3 正 誤 正 誤<br>4 誤 正 誤 誤<br>5 誤 誤 誤 正<br><br>出典：2024年度 栃木県（関東・甲信越地区共通） 原問88</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（a・b・dが正、cが誤）。プレドニゾロン酢酸エステルは炎症・痒みを抑え、リドカインは局所麻酔成分で、まれにショックを起こすことがあります。血管収縮による止血を担うのはナファゾリンで、クロルフェニラミンは抗ヒスタミン成分です。アラントインは組織修復を促します。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問31</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">皮膚に用いる薬の配合成分に関する次の記述のうち、正しいものの組合せはどれか。<br><br>a ケトプロフェンには、殺菌作用があり、皮膚感染症に対して効果がある。<br>b 一般用医薬品のインドメタシンを主薬とする外皮用薬は、小児への使用について有効性・安全性が確認されているため、11 歳未満の小児に使用できる。<br>c ピロキシカムは、光線過敏症の副作用を生じることがあり、野外活動が多い人では、他の抗炎症成分が配合された製品を選択することが望ましい。<br>d デキサメタゾンは、外用の場合、末梢組織(患部局所)における炎症を抑える作用を示し、特に、痒みや発赤などの皮膚症状を抑えることを目的として用いられる。<br><br>1(a、b) 2(a、c) 3(b、c) 4(b、d) 5(c、d)<br><br>出典：2023年度 栃木県（関東・甲信越地区共通） 原問93</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">5</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は5（c・d）。ピロキシカムは光線過敏症に注意が必要で、デキサメタゾンはステロイド性抗炎症成分として痒み・発赤を抑えます。ケトプロフェンは非ステロイド性抗炎症成分で、殺菌作用はありません。インドメタシンを主薬とする一般用外皮用薬は11歳未満には使用できません。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問32</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">外皮用薬及びその配合成分に関する記述の正誤について、正しい組み合わせはどれか。<br><br>a ヘパリン類似物質には、血液凝固を抑える働きがあるため、出血しやすい人、出血が止まりにくい人、出血性血液疾患(血友病、血小板減少症等)の診断を受けた人では、使用を避ける必要がある。<br>b ステロイド性抗炎症成分が配合された一般用医薬品の外皮用薬を使用して症状が抑えられた場合には、長期間にわたって使用することが適切である。<br>c 紫外線により、使用中又は使用後しばらくしてから重篤な光線過敏症が現れることがあるため、ケトプロフェンが配合された外皮用薬を使用している間及び使用後も当分の間は、天候にかかわらず、戸外活動を避けるとともに、日常の外出時も塗布部を衣服、サポーター等で覆い、紫外線に当たるのを避ける必要がある。<br>d きり傷、擦り傷等の創傷面の痛みや、あせも、虫さされ等による皮膚の痒みを和らげることを目的として、局所麻酔成分であるポリエチレンスルホン酸ナトリウムが配合されている場合がある。<br><br>1 誤 正 正 誤<br>2 正 誤 正 正<br>3 誤 正 誤 正<br>4 正 誤 正 誤<br>5 正 正 誤 正<br><br>出典：2021年度 愛知県・静岡県（東海・北陸地区共通） 原問49</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">4</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は4（a・cが正、b・dが誤）。ヘパリン類似物質は血液凝固を抑えるため、出血性疾患等では使用を避けます。ステロイド外用薬は症状が改善しても長期連用しません。ケトプロフェンでは使用中・使用後もしばらく紫外線を避けます。ポリエチレンスルホン酸ナトリウムは局所麻酔成分ではありません。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問33</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">外皮用薬の配合成分に関する記述の正誤について、正しい組み合わせはどれか。<br><br>a ヒドロコルチゾンは、末梢組織(患部局所)における炎症を抑える作用を示すが、副作用として、細菌、真菌、ウイルス等による皮膚感染(みずむし・たむし等の白癬症、にきび、化膿症状)や持続的な刺激感が現れることがある。<br>b デキサメタゾンは、副腎皮質ホルモン(ステロイドホルモン)に共通する化学構造を持たない非ステロイド性抗炎症成分である。<br>c きり傷、擦り傷等の創傷面の痛みや、あせも、虫さされ等による皮膚の痒みを和らげることを目的として、ポリエチレンスルホン酸ナトリウム等の局所麻酔成分が配合されている場合がある。<br>d 損傷皮膚の組織の修復を促す作用を期待して、アラントインが配合されている場合がある。<br><br>1 誤 誤 正 正<br>2 正 誤 誤 正<br>3 正 正 誤 誤<br>4 正 正 正 誤<br>5 誤 正 正 正<br><br>出典：2018年度 愛知県・静岡県（東海・北陸地区共通） 原問49</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2（a・dが正、b・cが誤）。ヒドロコルチゾンはステロイド性抗炎症成分で、皮膚感染や刺激感の副作用に注意します。デキサメタゾンもステロイド性抗炎症成分です。局所麻酔成分はリドカイン等で、ポリエチレンスルホン酸ナトリウムではありません。アラントインは組織修復成分です。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問34</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">外皮用薬とその成分に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a 貼付剤(テープ剤、パップ剤)は、患部やその周囲に汗や汚れ等が付着した状態で貼付すると、有効成分の浸透性が低下するほか、剥がれやすくもなるため十分な効果が得られない。<br>b エタノールは、皮膚刺激性が強いため、患部表面を軽く清拭するにとどめ、脱脂綿やガーゼに浸して患部に貼付することは避けるべきとされている。<br>c クロルヘキシジングルコン酸塩は、一般細菌類、真菌類よりも、結核菌やウイルスに対して強い殺菌消毒作用を示す。<br>d 鎮痛を目的として用いるケトプロフェンは、紫外線による光線過敏症を起こすことはない。<br><br>1 正 誤 正 誤<br>2 誤 正 誤 正<br>3 正 正 誤 誤<br>4 正 誤 誤 正<br>5 誤 正 正 正<br><br>出典：2018年度 栃木県（関東・甲信越地区共通） 原問92</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">3</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は3（a・bが正、c・dが誤）。貼付剤は清潔で乾いた皮膚に使用します。エタノールは刺激が強く、ガーゼ等に浸して長時間貼付しません。クロルヘキシジンは一般細菌等への殺菌消毒に用いますが、結核菌やウイルスに強いわけではありません。ケトプロフェンは光線過敏症を起こすことがあります。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問35</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の皮膚に用いられる医薬品成分のうち、抗菌作用を目的として配合される成分はどれか。<br><br>1 ジフェンヒドラミン<br>2 クロラムフェニコール<br>3 ジフェニルイミダゾール<br>4 クロルフェニラミンマレイン酸塩<br>5 イソチペンジル塩酸塩<br><br>出典：2016年度 愛知県・静岡県（東海・北陸地区共通） 原問44</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は2。クロラムフェニコールは細菌のタンパク質合成を阻害する抗菌成分です。ジフェンヒドラミン、クロルフェニラミン、イソチペンジルは抗ヒスタミン成分で、ジフェニルイミダゾールは抗真菌成分です。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問36</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、ある歯槽膿漏薬に含まれている成分の一覧である。<br>100 g 中<br>トコフェロール酢酸エステル 2.0 g<br>ヒノキチオール 0.1 g<br>セチルピリジニウム塩化物水和物 0.05 g<br>グリチルリチン酸二カリウム 0.4 g<br>アラントイン 0.3 g<br>この歯槽膿漏薬に含まれる成分と、その主な配合目的に関する次の組み合わせのうち、正しいものはどれか。<br>成分 主な配合目的<br><br>1 ヒノキチオール ― 組織修復作用<br>2 セチルピリジニウム塩化物水和物 ― 止血作用<br>3 グリチルリチン酸二カリウム ― 抗炎症作用<br>4 アラントイン ― 殺菌消毒作用<br><br>出典：2016年度 栃木県（関東・甲信越地区共通） 原問94</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">3</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は3。グリチルリチン酸二カリウムは歯肉の炎症を和らげる抗炎症成分です。ヒノキチオールとセチルピリジニウム塩化物は殺菌消毒、アラントインは組織修復を目的とします。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問37</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">滋養強壮保健薬の配合成分とその配合目的との関係の正誤について、正しい組合せはどれか。<br>配合成分 配合目的<br><br>a アスコルビン酸ナトリウム - 目の乾燥感、夜盲症の症状の緩和<br>b トコフェロール酢酸エステル - 手足のしびれ・冷え、しもやけの症状の緩和<br>c チアミンジスルフィド - 神経痛、筋肉痛・関節痛の症状の緩和<br>d ピリドキシン塩酸塩 - 目の充血、目の痒みの症状の緩和<br><br>1 誤 正 正 誤<br>2 誤 誤 誤 正<br>3 正 誤 誤 誤<br>4 誤 正 正 正<br>5 正 正 誤 正<br><br>出典：2024年度 栃木県（関東・甲信越地区共通） 原問96</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">1</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は1（a・dが誤、b・cが正）。アスコルビン酸はビタミンCで、夜盲症の緩和はビタミンAの目的です。トコフェロールはビタミンEで末梢血行を改善し、手足の冷え・しもやけ等を緩和します。チアミンはビタミンB1で神経痛等に用いられます。ピリドキシンはビタミンB6で、目の充血・痒みを目的とする成分ではありません。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問38</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">次の表は、ある一般用医薬品のビタミン主薬製剤に含まれている主な有効成分の一覧である。<br>この医薬品に関する記述のうち、正しい組み合わせはどれか。<br>2錠中<br>レチノールパルミチン酸エステル 2.354mg<br>チアミン硝酸塩 10mg<br>ピリドキシン塩酸塩 15mg<br>シアノコバラミン 10μg<br>ニコチン酸アミド 25mg<br>トコフェロールコハク酸エステルカルシウム 12mg<br><br>a この製剤はビタミン主薬製剤であり、多く摂取しても過剰症が生じるおそれはない。<br>b レチノールパルミチン酸エステルは、夜間視力を維持したり、皮膚や粘膜の機能を正常に保つために重要である。<br>c この製剤は、授乳婦の使用を避ける必要がある。<br>d シアノコバラミンは、赤血球の形成を助け、また、神経機能を正常に保つために重要である。<br><br>1 誤 正 正 誤<br>2 正 正 誤 正<br>3 正 誤 正 誤<br>4 誤 正 誤 正<br>5 正 誤 正 正<br><br>出典：2023年度 愛知県・静岡県（東海・北陸地区共通） 原問44</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">1</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">4</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は4（a・cが誤、b・dが正）。ビタミン主薬製剤でも過量摂取により過剰症が起こり得ます。レチノールは夜間視力と皮膚・粘膜の正常維持に重要です。この配合内容だけを理由に授乳婦が一律に使用を避ける必要はありません。シアノコバラミンはビタミンB12で、赤血球形成と神経機能に関与します。</div>
+      </div>
+    </article>
+<article class="question-card correct" data-status="correct">
+      <div class="question-head">
+        <h2>問39</h2>
+        <span class="points">1 / 1 点</span>
+        <span class="badge correct">正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">ニコチン置換療法に使用される禁煙補助剤に関する記述の正誤について、正しい組み合わせはどれか。<br><br>a ナファゾリン塩酸塩との併用により、ナファゾリン塩酸塩の作用を減弱させるおそれがある。<br>b インスリン製剤を使用している人では、禁煙補助剤を使用することにより、ニコチンがインスリンの血糖降下作用に拮抗して、効果を妨げるおそれがある。<br>c 重い狭心症や不整脈と診断された人では、循環器系に重大な悪影響を及ぼすおそれがあるため、使用を避ける必要がある。<br>d コーヒーや炭酸飲料は口腔内を酸性にするため、これらの食品の摂取直後に咀嚼剤の禁煙補助剤を使用するとニコチンの吸収が低下する。<br><br>1 誤 誤 正 正<br>2 正 誤 誤 正<br>3 正 正 誤 誤<br>4 正 正 正 誤<br>5 誤 正 正 正<br><br>出典：2025年度 愛知県・静岡県（東海・北陸地区共通） 原問52</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">5</span></div>
+          
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は5（aが誤、b・c・dが正）。ニコチンは交感神経刺激作用があり、ナファゾリン等の作用を減弱するのではなく増強するおそれがあります。インスリンの血糖降下作用への影響、重い狭心症・不整脈での危険性に注意します。コーヒーや炭酸飲料の直後は口腔内が酸性となり、ニコチンガムからの吸収が低下します。</div>
+      </div>
+    </article>
+<article class="question-card incorrect" data-status="incorrect">
+      <div class="question-head">
+        <h2>問40</h2>
+        <span class="points">0 / 1 点</span>
+        <span class="badge incorrect">不正解</span>
+      </div>
+      <div class="question-body">
+        <p class="prompt">殺虫剤・忌避剤とその成分に関する次の記述の正誤について、正しい組合せはどれか。<br><br>a 殺虫剤の使用に当たっては、殺虫作用に対する抵抗性が生じるのを避けるため、同じ殺虫成分を長期間連用せず、いくつかの殺虫成分を順番に使用していくことが望ましい。<br>b ピレスロイド系殺虫成分は、除虫菊の成分から開発された成分で、比較的速やかに自然分解して残効性が低い。<br>c カーバメイト系殺虫成分は、アセチルコリンエステラーゼと不可逆的に結合してその働きを阻害する。<br>d ディートは、年齢による使用制限がない忌避成分で、蚊やマダニなどに対して効果を発揮する。<br><br>1 正 正 誤 誤<br>2 正 誤 正 誤<br>3 誤 正 正 誤<br>4 誤 正 誤 正<br>5 誤 誤 正 正<br><br>出典：2025年度 栃木県（関東・甲信越地区共通） 原問100</p>
+        <div class="answer-grid">
+          <div class="answer-box"><span class="answer-label">回答</span><span class="answer-value">2</span></div>
+          <div class="answer-box correct-answer"><span class="answer-label">正答</span><span class="answer-value">1</span></div>
+        </div>
+        <div class="feedback"><strong>解説：</strong>正解は1（a・bが正、c・dが誤）。同じ殺虫成分の長期連用を避けることは抵抗性対策になります。ピレスロイド系は比較的自然分解が速く残効性が低い成分です。カーバメイト系のアセチルコリンエステラーゼ阻害は可逆的で、不可逆的阻害は有機リン系です。ディートには小児で使用回数等の制限があり、年齢制限がないのはイカリジンです。</div>
+      </div>
+    </article></section>
+    <footer>Googleフォームの個別回答画面から作成｜回答番号 1</footer>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('[data-status]');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      buttons.forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.status !== filter; });
+    }));
+  </script></body>
+</html>
